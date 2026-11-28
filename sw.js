@@ -1,5 +1,5 @@
 // Offline support. Network first (so updates show up), cache as fallback.
-const CACHE = "lq-cdl-37a479fb7f";
+const CACHE = "lq-cdl-a6f3c1141f";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "account.js", "vendor/supabase-2.118.0.js", "decks/cdl.json", "decks/pretrip.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
